@@ -37,3 +37,4 @@ const App = () => {
 document.body.append(App());
 document.body.style.background = 'black'
 document.body.style.color = 'white'
+document.body.style.fontFamily = '"Roboto Slab", serif'
