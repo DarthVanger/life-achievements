@@ -5,6 +5,8 @@ export const AchievementForm = ({achievement, onAchievementCreated, showAchievem
 
   const backButton = document.createElement('img')
   backButton.src = 'img/back-button.png'
+  backButton.style.filter = 'invert(1)'
+  backButton.style.marginRight = '0.5em'
   backButton.addEventListener('click', showAchievementsList)
 
   const form = document.createElement('form')

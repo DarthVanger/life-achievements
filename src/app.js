@@ -35,3 +35,5 @@ const App = () => {
 };
 
 document.body.append(App());
+document.body.style.background = 'black'
+document.body.style.color = 'white'
