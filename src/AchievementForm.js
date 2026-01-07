@@ -20,6 +20,7 @@ export const AchievementForm = ({achievement, onAchievementCreated, showAchievem
   const titleInputLabel = document.createElement('label')
   titleInputLabel.innerText = 'Title'
   titleInputLabel.style = 'display: flex; flex-direction: column'
+  titleInputLabel.style.fontSize = '1.5em'
 
   const titleInput = document.createElement('input')
   titleInput.type = 'text'
@@ -36,6 +37,14 @@ export const AchievementForm = ({achievement, onAchievementCreated, showAchievem
   const submitButton = document.createElement('button')
   submitButton.type = 'submit'
   submitButton.innerText = 'Save'
+  submitButton.style.border = 'none'
+  submitButton.style.marginTop = '1em'
+  submitButton.style.background = '#3c84c1'
+  submitButton.style.color = 'white'
+  submitButton.style.padding = '0.5em'
+  submitButton.style.borderRadius = '0.2em'
+
+  
 
   form.append(heading)
   heading.prepend(backButton)
