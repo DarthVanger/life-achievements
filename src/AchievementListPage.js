@@ -1,6 +1,6 @@
 import {storage} from './storage.js'
 
-export const AchievementListPage = () => {
+export const AchievementListPage = ({showEditPage}) => {
   const element = document.createElement('div')
 
   const achievements = storage.getAchievementsList()
@@ -8,7 +8,21 @@ export const AchievementListPage = () => {
 
   for (const achievement of achievements) {
     const achievementItem = document.createElement('div')
-    achievementItem.innerText = achievement.title
+
+    const achievementTitle = document.createElement('div')
+    achievementTitle.innerText = achievement.title
+
+    const achievementPoints = document.createElement('div')
+    achievementPoints.style = 'display: inline-block; background: purple; color: white'
+    achievementPoints.innerText = `+${achievement.points}`
+
+    achievementItem.append(achievementTitle);
+    achievementItem.append(achievementPoints);
+
+    achievementItem.addEventListener('click', () => showEditPage(achievement));
+
+
+
     element.append(achievementItem)
   }
 

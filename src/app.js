@@ -1,4 +1,4 @@
-import {AddAchievementPage} from "./AddAchievementPage.js"
+import {AchievementForm} from "./AchievementForm.js"
 import {AddButton} from "./AddButton.js"
 import {AchievementListPage} from "./AchievementListPage.js"
 
@@ -7,7 +7,7 @@ const App = () => {
 
   const showAddAchievementForm = () => {
     element.innerHTML = ''
-    element.append(AddAchievementPage({onAchievementCreated: handleAchievementCreated}))
+    element.append(AchievementForm({onAchievementCreated: handleAchievementCreated}))
   }
 
   const handleAddButtonClick = () => {
@@ -15,7 +15,6 @@ const App = () => {
   }
 
   showAchievementsList()
-  element.append(AddButton({onClick: handleAddButtonClick}))
 
   function handleAchievementCreated() {
     showAchievementsList()
@@ -23,7 +22,13 @@ const App = () => {
 
   function showAchievementsList() {
     element.innerHTML = ''
-    element.append(AchievementListPage())
+    element.append(AchievementListPage({showEditPage}))
+    element.append(AddButton({onClick: handleAddButtonClick}))
+  }
+
+  function showEditPage(achievement) {
+    element.innerHTML = ''
+    element.append(AchievementForm({achievement, onAchievementCreated: handleAchievementCreated}))
   }
 
   return element;
