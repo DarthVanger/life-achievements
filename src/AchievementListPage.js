@@ -3,6 +3,13 @@ import {storage} from './storage.js'
 export const AchievementListPage = ({showEditPage}) => {
   const element = document.createElement('div')
 
+  const heading = document.createElement('h1')
+  heading.innerText = 'Life Achievements'
+  heading.style.fontFamily = '"Delius Swash Caps"'
+  heading.style.textAlign = 'center'
+
+  element.append(heading)
+
   const achievements = storage.getAchievementsList()
   achievements.sort((a, b) => b.id - a.id)
 
