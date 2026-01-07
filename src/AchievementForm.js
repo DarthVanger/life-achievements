@@ -1,13 +1,19 @@
 import {storage} from './storage.js'
 
-export const AchievementForm = ({achievement, onAchievementCreated}) => {
+export const AchievementForm = ({achievement, onAchievementCreated, showAchievementsList}) => {
   const element = document.createElement('div')
+
+  const backButton = document.createElement('img')
+  backButton.src = 'img/back-button.png'
+  backButton.addEventListener('click', showAchievementsList)
 
   const form = document.createElement('form')
   form.addEventListener('submit', handleSubmit)
 
   const heading = document.createElement('h1')
   heading.innerText = achievement ? `Edit Achievement` : `Add Achievement`
+  heading.style.display = 'flex'
+  heading.style.alignItems = 'center'
 
   const titleInputLabel = document.createElement('label')
   titleInputLabel.innerText = 'Title'
@@ -30,6 +36,7 @@ export const AchievementForm = ({achievement, onAchievementCreated}) => {
   submitButton.innerText = 'Save'
 
   form.append(heading)
+  heading.prepend(backButton)
   titleInputLabel.append(titleInput)
   pointsInputLabel.append(pointsInput)
   form.append(titleInputLabel)

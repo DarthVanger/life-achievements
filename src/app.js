@@ -7,7 +7,7 @@ const App = () => {
 
   const showAddAchievementForm = () => {
     element.innerHTML = ''
-    element.append(AchievementForm({onAchievementCreated: handleAchievementCreated}))
+    element.append(AchievementForm({onAchievementCreated: handleAchievementCreated, showAchievementsList}))
   }
 
   const handleAddButtonClick = () => {
@@ -28,7 +28,7 @@ const App = () => {
 
   function showEditPage(achievement) {
     element.innerHTML = ''
-    element.append(AchievementForm({achievement, onAchievementCreated: handleAchievementCreated}))
+    element.append(AchievementForm({achievement, onAchievementCreated: handleAchievementCreated, showAchievementsList}))
   }
 
   return element;
