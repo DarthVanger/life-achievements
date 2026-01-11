@@ -1,4 +1,5 @@
 import {storage} from './storage.js'
+import {ScoreBar} from './ScoreBar.js'
 
 export const AchievementListPage = ({showEditPage}) => {
   const element = document.createElement('div')
@@ -10,8 +11,11 @@ export const AchievementListPage = ({showEditPage}) => {
 
   element.append(heading)
 
+
   const achievements = storage.getAchievementsList()
   achievements.sort((a, b) => b.id - a.id)
+
+  element.append(ScoreBar({achievements}))
 
   for (const achievement of achievements) {
     const achievementItem = document.createElement('div')
